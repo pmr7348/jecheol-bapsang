@@ -1,0 +1,485 @@
+/* 종이에 붙여 둔 사진 — 흰 테두리 · 살짝 기울임 · 테이프 */
+.photoWrap {
+  position: relative;
+  margin: var(--seed-dimension-x3) var(--seed-dimension-x6) 0;
+  padding: var(--seed-dimension-x2_5) var(--seed-dimension-x2_5) var(--seed-dimension-x3);
+  background: var(--seed-color-palette-static-white);
+  box-shadow: var(--seed-shadow-s2);
+  rotate: -1.2deg;
+  /* 사진을 종이에 붙이듯 — 위에서 내려와 기울며 자리 잡는다 (한 번) */
+  animation: jcbs-pin var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) both;
+}
+
+.tape {
+  position: absolute;
+  top: calc(var(--seed-dimension-x2_5) * -1);
+  left: 50%;
+  z-index: 1;
+  width: var(--seed-dimension-x16);
+  height: var(--seed-dimension-x5);
+  background: var(--jcbs-tape);
+  translate: -50% 0;
+  rotate: -2deg;
+  /* 사진이 놓인 뒤 테이프가 붙는다 */
+  animation: jcbs-tape var(--seed-duration-d4) var(--seed-timing-function-enter) var(--seed-duration-d6) both;
+}
+
+/* 머리 — 어느 재료의 레시피인지 → 이름 → 설명 → 수치 */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--seed-dimension-x3);
+  padding: var(--seed-dimension-x8) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+
+/* 식재료로 가는 알약 — 표본 그림 · 이름 · 제철 기간 · 꺾쇠 */
+.from {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--seed-dimension-x1_5);
+  min-height: var(--seed-dimension-x9);
+  padding: 0 var(--seed-dimension-x2) 0 var(--seed-dimension-x1);
+  border: 1px solid var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-full);
+  background: var(--jcbs-card);
+  color: var(--jcbs-moss);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+/* 보이는 높이는 x9, 누름 영역은 위아래로 x1 씩 넓혀 44px (UX 가이드 8장) */
+.from::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--seed-dimension-x1) * -1) 0;
+}
+
+.from:active {
+  background: var(--jcbs-tile);
+}
+
+.fromPhoto {
+  width: var(--seed-dimension-x7);
+  overflow: hidden;
+  border-radius: var(--seed-radius-full);
+}
+
+.fromSeason {
+  color: var(--jcbs-sub);
+  font-weight: var(--seed-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.fromChevron {
+  width: var(--seed-dimension-x3_5);
+  height: var(--seed-dimension-x3_5);
+  color: var(--jcbs-sub);
+}
+
+.title {
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t10);
+  line-height: var(--seed-line-height-t10);
+  font-weight: var(--seed-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+/* 어떤 음식인지 — 이름 바로 아래 한두 문장 */
+.lead {
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t5);
+  text-wrap: pretty;
+}
+
+/* 수치 — 점선 꼬리표 세 장 */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seed-dimension-x2);
+}
+
+.fact {
+  display: flex;
+  align-items: baseline;
+  gap: var(--seed-dimension-x1);
+  padding: var(--seed-dimension-x1_5) var(--seed-dimension-x3);
+  border: 1px dashed var(--jcbs-sub); /* token-exception: E3 */
+  border-radius: var(--seed-radius-r2);
+  color: var(--jcbs-sub);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  white-space: nowrap;
+}
+
+.fact strong {
+  margin-right: var(--seed-dimension-x0_5);
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t8);
+  line-height: var(--seed-line-height-t8);
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.factNone {
+  line-height: var(--seed-line-height-t8);
+}
+
+.note {
+  color: var(--jcbs-sub);
+  font-size: var(--seed-font-size-t2);
+  line-height: var(--seed-line-height-t2);
+}
+
+/* 섹션 — 섹션 사이는 섹션 안보다 넓게 */
+.section {
+  padding: var(--seed-dimension-x10) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--seed-dimension-x3);
+}
+
+.h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--seed-dimension-x2);
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t8);
+  line-height: var(--seed-line-height-t8);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+.h2Sub {
+  color: var(--jcbs-sub);
+  font-family: var(--seed-font-family);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-regular);
+}
+
+/* 재료 — 메모지 한 장 */
+.sheet {
+  margin: var(--seed-dimension-x8) var(--seed-dimension-spacing-x-global-gutter) 0;
+  padding: var(--seed-dimension-x5) var(--seed-dimension-x4) var(--seed-dimension-x4);
+  border: 1px solid var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-r4);
+  background: var(--jcbs-card);
+}
+
+.items {
+  margin-top: var(--seed-dimension-x1);
+}
+
+/* 묶음 이름 — 감색 밑줄 */
+.group {
+  display: inline-block;
+  margin-top: var(--seed-dimension-x4);
+  border-bottom: 2px solid var(--jcbs-persimmon); /* token-exception: E3 */
+  color: var(--jcbs-persimmon);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  padding: var(--seed-dimension-x1_5) 0;
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t5);
+}
+
+.itemName {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2_5);
+  min-width: 0;
+}
+
+.itemName > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.leader {
+  flex: 1;
+  min-width: var(--seed-dimension-x4);
+  border-bottom: 1px dotted var(--jcbs-sub); /* token-exception: E3 */
+  opacity: 0.5;
+}
+
+.amount {
+  flex: none;
+  max-width: 50%;
+  color: var(--jcbs-sub);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 만드는 법 — 큰 바탕체 숫자 · 동작 이름 · 글 · 형광펜 그은 시간과 불 세기 · 오른쪽에 그림 */
+.steps {
+  margin-top: var(--seed-dimension-x2);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--seed-dimension-x10) 1fr auto;
+  column-gap: var(--seed-dimension-x2);
+  align-items: start;
+  padding: var(--seed-dimension-x5) 0;
+  border-bottom: 1px solid var(--jcbs-line); /* token-exception: E3 */
+}
+
+/* 줄 전체를 덮는 누름 영역 — 글 위에 얹혀 있고 보이지 않는다 */
+.stepHit {
+  position: absolute;
+  inset: 0 calc(var(--seed-dimension-x2) * -1);
+  z-index: 1;
+  border-radius: var(--seed-radius-r3);
+}
+
+.stepHit:active {
+  background: var(--jcbs-pressed);
+}
+
+.stepNo {
+  color: var(--jcbs-moss);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t10);
+  line-height: var(--seed-line-height-t7);
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x1);
+  min-width: 0;
+}
+
+.stepAction {
+  color: var(--jcbs-moss);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+.stepText {
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t6);
+  text-wrap: pretty;
+}
+
+.stepThumb {
+  display: block;
+  width: calc(var(--seed-dimension-x16) + var(--seed-dimension-x2));
+  height: calc(var(--seed-dimension-x16) + var(--seed-dimension-x2));
+  border-radius: var(--seed-radius-r3);
+  background: var(--jcbs-tile);
+  object-fit: cover;
+}
+
+/* 시간 · 불 세기 — 형광펜을 그은 글. 누르는 것이 아니다 */
+.cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seed-dimension-x1) var(--seed-dimension-x3);
+  margin-top: var(--seed-dimension-x1);
+}
+
+.cue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--seed-dimension-x1);
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.cue mark {
+  padding: 0 var(--seed-dimension-x0_5);
+  background: linear-gradient(transparent 45%, var(--jcbs-mark) 45%) no-repeat left / 0% 100%;
+  /* 그 단계가 드러나면 형광펜이 그어진다 */
+  transition: background-size var(--seed-duration-d6) var(--seed-timing-function-easing) var(--seed-duration-d5);
+  color: inherit;
+}
+
+.cueIcon {
+  width: var(--seed-dimension-x3_5);
+  height: var(--seed-dimension-x3_5);
+  color: var(--jcbs-sub);
+}
+
+.cue[data-kind='heat'] .cueIcon {
+  color: var(--jcbs-persimmon);
+}
+
+/* 끝 — 막다른 길이 되지 않게 (ref:recipe-detail-10) */
+.end {
+  padding-top: var(--seed-dimension-x10);
+}
+
+.moreTitle {
+  padding: 0 var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x3);
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t7);
+  line-height: var(--seed-line-height-t7);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+.endAction {
+  display: grid;
+  padding: var(--seed-dimension-x4) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+
+/* 실제 데이터의 출처 표기 */
+.source {
+  padding: var(--seed-dimension-x4) var(--seed-dimension-spacing-x-global-gutter) 0;
+  color: var(--jcbs-sub);
+  font-size: var(--seed-font-size-t2);
+  line-height: var(--seed-line-height-t2);
+}
+
+.skeletonPhoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.skeletonLink {
+  width: calc(var(--seed-dimension-x16) * 2);
+  height: var(--seed-dimension-x9);
+}
+
+.skeletonTitle {
+  width: 70%;
+  height: var(--seed-line-height-t10);
+}
+
+.skeletonFacts {
+  width: 90%;
+  height: var(--seed-dimension-x12);
+}
+
+.step[data-reveal='in'] .cue mark {
+  background-size: 100% 100%;
+}
+
+/* 단계 그림 — 줄이 드러날 때 살짝 커지며 자리 잡고, 누르는 동안 조금 다가온다 */
+.stepPic {
+  position: relative;
+  display: block;
+  scale: 0.88;
+  transition: scale var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) var(--seed-duration-d2);
+}
+
+.step[data-reveal='in'] .stepPic {
+  scale: 1;
+}
+
+.step[data-reveal='in']:active .stepPic {
+  scale: 1.06;
+  transition-delay: 0s;
+}
+
+@keyframes jcbs-pin {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--seed-dimension-x4) * -1);
+    rotate: 2deg;
+  }
+}
+
+@keyframes jcbs-tape {
+  from {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue mark {
+    background-size: 100% 100%;
+    transition: none;
+  }
+
+  .stepPic {
+    scale: 1;
+    transition: none;
+  }
+}
+
+/* 그 단계에서 다루는 재료 — 동작 그림 왼쪽 아래에 겹쳐 놓은 작은 동그라미 (장식 · 재료 이름은 글이 말한다) */
+.stepUsed {
+  position: absolute;
+  bottom: calc(var(--seed-dimension-x2) * -1);
+  left: calc(var(--seed-dimension-x0_5) * -1);
+  display: flex;
+}
+
+.stepUsed img {
+  width: var(--seed-dimension-x8);
+  height: var(--seed-dimension-x8);
+  padding: var(--seed-dimension-x0_5);
+  border: 1px solid var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-full);
+  background: var(--jcbs-card);
+  object-fit: contain;
+}
+
+.stepUsed img + img {
+  margin-left: calc(var(--seed-dimension-x2) * -1);
+}
+
+/* 동작 그림이 없는 단계 — 재료 그림만 놓는다 */
+.stepOnly {
+  display: grid;
+  place-items: center;
+  width: calc(var(--seed-dimension-x16) + var(--seed-dimension-x2));
+  height: calc(var(--seed-dimension-x16) + var(--seed-dimension-x2));
+  border-radius: var(--seed-radius-r3);
+  background: var(--jcbs-tile);
+}
+
+.stepOnly img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+/* 단계의 도움말 — 출처의 「TIP」. 본문보다 한 단계 작게, 꼬리표와 함께 */
+.stepTip {
+  display: flex;
+  align-items: baseline;
+  gap: var(--seed-dimension-x1_5);
+  margin-top: var(--seed-dimension-x1_5);
+  color: var(--jcbs-sub);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+}
+
+.stepTip span {
+  flex: none;
+  padding: 0 var(--seed-dimension-x1_5);
+  border-radius: var(--seed-radius-r1);
+  background: var(--jcbs-moss-weak);
+  color: var(--jcbs-moss);
+  font-weight: var(--seed-font-weight-bold);
+}

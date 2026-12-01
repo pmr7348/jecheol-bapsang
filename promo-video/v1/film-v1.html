@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철밥상 소개 영상</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 색 · 글꼴은 앱의 브랜드 층(Docs/design-system/brand-tokens.md)과 같다 */
+  :root {
+    --paper: #f5efe3; --paper-deep: #ebe3d3; --card: #fffdf7; --tile: #f3ecdc;
+    --ink: #2b2925; --sub: #6f695d; --line: #e2d8c5;
+    --moss: #4f6a3a; --moss-weak: #e6ecd2; --persimmon: #b9562a; --mark: #f6dd8c; --tape: rgba(214,196,150,.7);
+    --title: 'Gowun Batang', serif; --body: 'Noto Sans KR', sans-serif;
+    --ease: cubic-bezier(.2,.8,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--body); }
+  .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(1200px 900px at 50% 20%, #faf5ea 0%, var(--paper) 60%, var(--paper-deep) 130%); }
+
+  /* 장면 — body[data-scene] 에 맞는 것만 보인다 */
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+  body[data-scene='hook1'] .s-hook1, body[data-scene='hook2'] .s-hook2, body[data-scene='title'] .s-title,
+  body[data-scene='app'] .s-app, body[data-scene='montage'] .s-montage, body[data-scene='end'] .s-end {
+    opacity: 1; visibility: visible; transition: opacity .5s ease; }
+
+  .big { font-family: var(--title); font-weight: 700; font-size: 118px; line-height: 1.32; text-align: center; letter-spacing: -1px; }
+  .rise { display: inline-block; opacity: 0; translate: 0 40px; }
+  body[data-scene='hook1'] .s-hook1 .rise, body[data-scene='hook2'] .s-hook2 .rise,
+  body[data-scene='title'] .s-title .rise, body[data-scene='end'] .s-end .rise, body[data-scene='montage'] .s-montage .rise {
+    animation: rise .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 1s); }
+  @keyframes rise { to { opacity: 1; translate: 0 0; } }
+  mark { background: linear-gradient(transparent 58%, var(--mark) 58%) no-repeat left / 0% 100%; color: inherit; padding: 0 8px; }
+  body[data-scene='hook2'] .s-hook2 mark, body[data-scene='end'] .s-end mark, body[data-scene='montage'] .s-montage mark {
+    animation: sweep .8s ease both; animation-delay: calc(var(--d, .6) * 1s); }
+  @keyframes sweep { to { background-size: 100% 100%; } }
+  .q { color: var(--sub); font-size: 44px; margin-top: 44px; font-weight: 500; }
+
+  /* 이름 장면 */
+  .stamp { font-family: var(--title); font-weight: 700; font-size: 54px; color: var(--persimmon); background: var(--card);
+    border: 5px solid var(--persimmon); border-radius: 18px; padding: 10px 34px; rotate: -4deg; opacity: 0; }
+  body[data-scene='title'] .stamp, body[data-scene='end'] .stamp { animation: stamp .5s var(--ease) .15s both; }
+  @keyframes stamp { from { opacity: 0; scale: 1.8; } to { opacity: 1; scale: 1; } }
+  .logo { font-family: var(--title); font-weight: 700; font-size: 190px; letter-spacing: -4px; margin-top: 56px; }
+  .tag { font-size: 48px; color: var(--sub); margin-top: 30px; font-weight: 500; }
+  .row { display: flex; gap: 34px; margin-top: 90px; }
+  .row img { width: 190px; height: 190px; object-fit: contain; opacity: 0; translate: 0 30px; }
+  body[data-scene='title'] .row img { animation: rise .8s var(--ease) both; animation-delay: calc(1s + var(--d) * .12s); }
+
+  /* 앱 장면 — 위에 자막, 아래에 휴대폰 */
+  .s-app { justify-content: flex-start; }
+  .caption { position: absolute; top: 84px; left: 0; right: 0; height: 250px; text-align: center; }
+  .caption .line { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; translate: 0 24px; transition: opacity .45s ease, translate .6s var(--ease); }
+  .caption .line.on { opacity: 1; translate: 0 0; }
+  .caption .no { font-family: var(--title); font-size: 34px; color: var(--persimmon); font-weight: 700; margin-bottom: 14px; letter-spacing: 2px; }
+  .caption .main { font-family: var(--title); font-weight: 700; font-size: 80px; letter-spacing: -1.5px; line-height: 1.2; }
+  .caption .main em { font-style: normal; color: var(--moss); background: linear-gradient(transparent 60%, var(--moss-weak) 60%); padding: 0 6px; }
+  .caption .subline { font-size: 38px; color: var(--sub); margin-top: 16px; font-weight: 500; }
+
+  .phone { position: absolute; left: 50%; top: 372px; width: 390px; height: 800px; transform-origin: top center;
+    transform: translateX(-50%) scale(1.9); border-radius: 44px; background: var(--paper);
+    box-shadow: 0 0 0 5px #2b2925, 0 0 0 7px #55504a, 0 30px 60px rgba(43,41,37,.28); overflow: hidden;
+    translate: 0 1700px; transition: translate 1s var(--ease); }
+  body[data-scene='app'] .phone { translate: 0 0; }
+  .phone iframe { width: 390px; height: 800px; border: 0; display: block; background: var(--paper); }
+  .tape { position: absolute; left: 50%; top: 350px; width: 210px; height: 50px; margin-left: -105px; background: var(--tape); rotate: -2deg; z-index: 3;
+    opacity: 0; transition: opacity .4s ease .9s; }
+  body[data-scene='app'] .tape { opacity: 1; }
+
+  /* 누름 표시 */
+  .tap { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; pointer-events: none; z-index: 9;
+    background: rgba(43,41,37,.18); border: 4px solid rgba(255,253,247,.9); box-shadow: 0 6px 18px rgba(43,41,37,.25); opacity: 0; scale: 1.5; }
+  .tap.on { animation: tap .75s ease both; }
+  @keyframes tap { 0% { opacity: 0; scale: 1.6; } 30% { opacity: 1; scale: 1; } 60% { opacity: 1; scale: .82; } 100% { opacity: 0; scale: 1.25; } }
+
+  /* 사진이 흐르는 장면 */
+  .s-montage { justify-content: center; gap: 30px; }
+  .strip { display: flex; gap: 28px; width: max-content; }
+  .strip img { width: 420px; height: 315px; object-fit: cover; border-radius: 28px; border: 8px solid var(--card); box-shadow: 0 10px 24px rgba(43,41,37,.14); }
+  .strip.art img { width: 250px; height: 250px; object-fit: contain; border: 0; box-shadow: none; background: var(--tile); border-radius: 36px; padding: 22px; }
+  body[data-scene='montage'] .strip.a { animation: left 6s linear both; }
+  body[data-scene='montage'] .strip.b { animation: right 6s linear both; }
+  body[data-scene='montage'] .strip.c { animation: left 6s linear both; animation-delay: -.8s; }
+  @keyframes left { from { translate: 260px 0; } to { translate: -420px 0; } }
+  @keyframes right { from { translate: -420px 0; } to { translate: 260px 0; } }
+  .s-montage .big { font-size: 96px; margin: 50px 0; }
+  .s-montage .big em { font-style: normal; color: var(--moss); }
+
+  /* 끝 장면 */
+  .s-end .logo { font-size: 170px; margin-top: 50px; }
+  .s-end .big { font-size: 78px; margin-top: 70px; }
+  .url { margin-top: 90px; font-size: 46px; font-weight: 700; color: var(--card); background: var(--ink); padding: 22px 54px; border-radius: 999px; }
+  .fine { position: absolute; bottom: 110px; left: 0; right: 0; text-align: center; font-size: 30px; color: var(--sub); line-height: 1.6; }
+</style>
+</head>
+<body data-scene="none">
+<div class="stage">
+
+  <section class="scene s-hook1">
+    <p class="big"><span class="rise">오늘</span><br><span class="rise" style="--d:.25">뭐 해 먹지?</span></p>
+    <p class="q rise" style="--d:.9">매일 돌아오는 고민</p>
+  </section>
+
+  <section class="scene s-hook2">
+    <p class="big"><span class="rise">답은,</span><br><span class="rise" style="--d:.3"><mark style="--d:1">이번 달</mark>에</span><br><span class="rise" style="--d:.5">있어요.</span></p>
+  </section>
+
+  <section class="scene s-title">
+    <p class="stamp">십일월</p>
+    <h1 class="logo rise" style="--d:.35">제철밥상</h1>
+    <p class="tag rise" style="--d:.7">이달의 식재료로 차리는 한 끼</p>
+    <div class="row">
+      <img src="assets/ingredient-138.webp" style="--d:0" alt=""><img src="assets/ingredient-141.webp" style="--d:1" alt="">
+      <img src="assets/ingredient-132.webp" style="--d:2" alt=""><img src="assets/ingredient-107.webp" style="--d:3" alt="">
+    </div>
+  </section>
+
+  <section class="scene s-app">
+    <div class="caption" id="caption"></div>
+    <div class="tape"></div>
+    <div class="phone"><iframe id="app" src="about:blank" title="제철밥상"></iframe></div>
+  </section>
+
+  <section class="scene s-montage">
+    <div class="strip a">
+      <img src="assets/recipe-526.webp" alt=""><img src="assets/recipe-432.webp" alt=""><img src="assets/recipe-356.webp" alt=""><img src="assets/recipe-299.webp" alt=""><img src="assets/recipe-493.webp" alt="">
+    </div>
+    <p class="big"><span class="rise">열두 달,</span><br><span class="rise" style="--d:.25"><em>481가지</em> 레시피</span></p>
+    <div class="strip b">
+      <img src="assets/recipe-418.webp" alt=""><img src="assets/recipe-349.webp" alt=""><img src="assets/recipe-311.webp" alt=""><img src="assets/recipe-250.webp" alt=""><img src="assets/recipe-520.webp" alt="">
+    </div>
+    <div class="strip c art">
+      <img src="assets/ingredient-81.webp" alt=""><img src="assets/ingredient-59.webp" alt=""><img src="assets/ingredient-82.webp" alt=""><img src="assets/ingredient-85.webp" alt=""><img src="assets/ingredient-20.webp" alt=""><img src="assets/ingredient-66.webp" alt=""><img src="assets/ingredient-113.webp" alt=""><img src="assets/ingredient-106.webp" alt="">
+    </div>
+  </section>
+
+  <section class="scene s-end">
+    <p class="stamp">제철</p>
+    <h1 class="logo rise" style="--d:.3">제철밥상</h1>
+    <p class="big"><span class="rise" style="--d:.6">이달의 식재료,</span><br><span class="rise" style="--d:.8"><mark style="--d:1.5">오늘의 밥상</mark></span></p>
+    <p class="url rise" style="--d:1.2">jecheol-bapsang.vercel.app</p>
+    <p class="fine rise" style="--d:1.6">식재료 · 레시피 자료: 농촌진흥청 「농식품 이달의 식재료」<br>사진과 그림은 AI로 만든 이미지예요.</p>
+  </section>
+
+  <div class="tap" id="tap"></div>
+</div>
+<script>
+  // 녹화 스크립트(scripts/record.mjs)가 부르는 손잡이
+  const film = {
+    scene(name) { document.body.dataset.scene = name },
+    /** 자막을 바꾼다 — 앞의 것은 사라지고 새 것이 올라온다 */
+    caption(no, main, sub) {
+      const box = document.getElementById('caption')
+      box.querySelectorAll('.line').forEach((line) => { line.classList.remove('on'); setTimeout(() => line.remove(), 500) })
+      const line = document.createElement('div')
+      line.className = 'line'
+      line.innerHTML = `<p class="no">${no}</p><p class="main">${main}</p>` + (sub ? `<p class="subline">${sub}</p>` : '')
+      box.appendChild(line)
+      requestAnimationFrame(() => requestAnimationFrame(() => line.classList.add('on')))
+    },
+    /** 누르는 자리를 보여 준다 (화면 좌표) */
+    tap(x, y) {
+      const dot = document.getElementById('tap')
+      dot.style.left = x + 'px'; dot.style.top = y + 'px'
+      dot.classList.remove('on'); void dot.offsetWidth; dot.classList.add('on')
+    },
+    load(url) { document.getElementById('app').src = url },
+  }
+  window.film = film
+</script>
+</body>
+</html>

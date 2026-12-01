@@ -1,0 +1,49 @@
+.row {
+  display: grid;
+  grid-template-columns: var(--seed-dimension-x16) 1fr auto;
+  align-items: center;
+  column-gap: var(--seed-dimension-x3);
+  padding: var(--seed-dimension-x2_5);
+  padding-right: var(--seed-dimension-x4);
+  border: 1px solid var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-r4);
+  background: var(--jcbs-card);
+}
+
+.row:active {
+  background: var(--jcbs-tile);
+}
+
+.photo {
+  display: block;
+  width: var(--seed-dimension-x16);
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t6);
+  line-height: var(--seed-line-height-t6);
+  font-weight: var(--seed-font-weight-bold);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* 누르는 동안 사진이 조금 다가온다 */
+.photo {
+  overflow: hidden;
+  transition: scale var(--seed-duration-d5) var(--seed-timing-function-enter-expressive);
+}
+
+.row:active .photo {
+  scale: 1.05;
+}
+
+@media (hover: hover) {
+  .row:hover .photo {
+    scale: 1.05;
+  }
+}

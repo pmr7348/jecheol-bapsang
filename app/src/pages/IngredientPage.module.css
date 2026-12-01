@@ -1,0 +1,246 @@
+/* 머리 — 표본 그림과 이름. 목록이 주인공이라 머리는 얕게 둔다 (ref:recipe-list-09) */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x4);
+  padding: var(--seed-dimension-x2) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+
+.headPhoto {
+  flex: none;
+  width: calc(var(--seed-dimension-x16) + var(--seed-dimension-x8));
+  border: 1px solid var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-r4);
+  background: var(--jcbs-card);
+  overflow: hidden;
+}
+
+.headText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--seed-dimension-x1_5);
+  min-width: 0;
+}
+
+/* 제철 기간 — 감색 도장 */
+.season {
+  padding: var(--seed-dimension-x0_5) var(--seed-dimension-x2);
+  border: 1.5px solid var(--jcbs-persimmon); /* token-exception: E3 */
+  border-radius: var(--seed-radius-r1_5);
+  /* 카드색 바탕 — 종이 위 감색 글자의 대비를 4.5 : 1 위로 올린다 */
+  background: var(--jcbs-card);
+  color: var(--jcbs-persimmon);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t10);
+  line-height: var(--seed-line-height-t10);
+  font-weight: var(--seed-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+/* 어떤 재료인지 두 줄 + 접힌 정보 상자 */
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x3);
+  padding: var(--seed-dimension-x4) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+
+.intro {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t5);
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.tips {
+  padding: var(--seed-dimension-x2) var(--seed-dimension-x2) var(--seed-dimension-x2) var(--seed-dimension-x4);
+  border: 1px dashed var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-r4);
+  background: var(--jcbs-card);
+}
+
+.tips[data-open='true'] {
+  padding-bottom: var(--seed-dimension-x4);
+}
+
+.tipsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--seed-dimension-x3);
+  cursor: pointer;
+}
+
+.tipsTitle {
+  min-width: 0;
+  color: var(--jcbs-sub);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-medium);
+}
+
+.tipList {
+  /* 펼칠 때 위에서 살짝 내려온다 */
+  --jcbs-enter-y: calc(var(--seed-dimension-x2) * -1);
+  animation: jcbs-enter var(--seed-duration-d5) var(--seed-timing-function-enter) both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x4);
+  padding: var(--seed-dimension-x3) var(--seed-dimension-x2) 0 0;
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x1);
+}
+
+.tipLabel {
+  align-self: flex-start;
+  border-bottom: 2px solid var(--jcbs-persimmon); /* token-exception: E3 */
+  color: var(--jcbs-persimmon);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+.tipText {
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  text-wrap: pretty;
+}
+
+/* 레시피 목록의 제목 — 「무 레시피 5개」 */
+.listTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--seed-dimension-x1_5);
+  padding: var(--seed-dimension-x7) var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x3);
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t7);
+  line-height: var(--seed-line-height-t7);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+.listCount {
+  color: var(--jcbs-moss);
+  font-family: var(--seed-font-family);
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 로딩 — 실제 배치와 같은 자리 · 같은 크기 (실리면 밀리지 않게) */
+.skeletonPhoto {
+  flex: none;
+  width: calc(var(--seed-dimension-x16) + var(--seed-dimension-x8));
+  aspect-ratio: 1;
+}
+
+.skeletonSub {
+  width: var(--seed-dimension-x16);
+  height: var(--seed-line-height-t3);
+}
+
+.skeletonTitle {
+  width: calc(var(--seed-dimension-x16) * 2);
+  height: var(--seed-line-height-t10);
+}
+
+.skeletonAbout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x3);
+  padding: var(--seed-dimension-x4) var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x7);
+}
+
+.skeletonLine {
+  width: 100%;
+  height: calc(var(--seed-line-height-t5) * 2);
+}
+
+.skeletonBox {
+  width: 100%;
+  height: var(--seed-dimension-x12);
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2);
+  padding: var(--seed-dimension-x10) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+
+.skeletonRow {
+  width: 100%;
+  height: calc(var(--seed-dimension-x16) + var(--seed-dimension-x5));
+}
+
+@keyframes jcbs-enter {
+  from {
+    opacity: 0;
+    translate: var(--jcbs-enter-x, 0) var(--jcbs-enter-y, 0);
+  }
+}
+
+/* 표본 그림 — 들어올 때 살짝 커지며 자리 잡는다 (한 번) */
+.headPhoto {
+  animation: jcbs-pop var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) both;
+}
+
+@keyframes jcbs-pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+/* 이 달에 소개하는 이유 — 메모지 한 장. 꼬리표(쑥색) · 까닭 · 출처 */
+.why {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--seed-dimension-x1);
+  padding: var(--seed-dimension-x3) var(--seed-dimension-x4);
+  border-radius: var(--seed-radius-r4);
+  background: var(--jcbs-card);
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t5);
+  text-wrap: pretty;
+}
+
+.whyLabel {
+  padding: 0 var(--seed-dimension-x1_5);
+  border-radius: var(--seed-radius-r1);
+  background: var(--jcbs-moss-weak);
+  color: var(--jcbs-moss);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+.whySource,
+.whyNone {
+  color: var(--jcbs-sub);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+}

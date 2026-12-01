@@ -1,0 +1,120 @@
+/* 표본 카드 — 종이 위에 놓인 흰 카드 */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: var(--seed-dimension-x3_5) var(--seed-dimension-x3_5) var(--seed-dimension-x4);
+  border: 1px solid var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-r4);
+  background: var(--jcbs-card);
+  box-sizing: border-box;
+}
+
+.card[data-lead='true'] {
+  padding: var(--seed-dimension-x4) var(--seed-dimension-x4) var(--seed-dimension-x5);
+  border-radius: var(--seed-radius-r5);
+}
+
+/* 눌림 — 카드 위 옅은 덮개 (움직임 줄이기에서도 반응이 남는다 · M1) */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--jcbs-pressed);
+  opacity: 0;
+  transition: opacity var(--seed-duration-color-transition) var(--seed-timing-function-easing);
+  pointer-events: none;
+}
+
+.card:active::after {
+  opacity: 1;
+}
+
+/* 붙여 둔 테이프 — 맨 앞 카드에만 (장식) */
+.tape {
+  position: absolute;
+  top: calc(var(--seed-dimension-x2_5) * -1);
+  left: 50%;
+  width: var(--seed-dimension-x16);
+  height: var(--seed-dimension-x5);
+  background: var(--jcbs-tape);
+  translate: -50% 0;
+  rotate: -2deg;
+}
+
+.no {
+  color: var(--jcbs-sub);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t2);
+  line-height: var(--seed-line-height-t2);
+  letter-spacing: 0.04em;
+}
+
+.photo {
+  display: block;
+  align-self: stretch;
+  margin-top: var(--seed-dimension-x1_5);
+}
+
+.name {
+  margin-top: var(--seed-dimension-x2);
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t7);
+  line-height: var(--seed-line-height-t7);
+  font-weight: var(--seed-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.card[data-lead='true'] .name {
+  margin-top: var(--seed-dimension-x3);
+  font-size: var(--seed-font-size-t10);
+  line-height: var(--seed-line-height-t10);
+}
+
+.note {
+  display: -webkit-box;
+  margin-top: var(--seed-dimension-x1_5);
+  overflow: hidden;
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* 레시피 수 — 쑥색 꼬리표. 카드 아래에 붙는다 */
+.tag {
+  margin-top: auto;
+  padding: var(--seed-dimension-x1) var(--seed-dimension-x2_5);
+  border-radius: var(--seed-radius-full);
+  background: var(--jcbs-moss-weak);
+  color: var(--jcbs-moss);
+  font-size: var(--seed-font-size-t2);
+  line-height: var(--seed-line-height-t2);
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.name + .tag,
+.note + .tag {
+  margin-top: var(--seed-dimension-x2);
+}
+
+/* 그림 — 카드가 드러날 때 살짝 커지며 자리 잡고, 누르는 동안 조금 다가온다 */
+.photo {
+  transition: scale var(--seed-duration-d6) var(--seed-timing-function-enter-expressive);
+}
+
+.card:active .photo {
+  scale: 1.04;
+}
+
+@media (hover: hover) {
+  .card:hover .photo {
+    scale: 1.04;
+  }
+}

@@ -1,0 +1,90 @@
+.body {
+  /* 이전 · 다음을 누르면 내용이 살짝 밀려 들어온다 (key 가 바뀔 때마다 한 번) */
+  --jcbs-enter-x: var(--seed-dimension-x4);
+  animation: jcbs-enter var(--seed-duration-d5) var(--seed-timing-function-enter) both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x4);
+}
+
+.text {
+  color: var(--jcbs-ink);
+  text-wrap: pretty;
+}
+
+.cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seed-dimension-x2) var(--seed-dimension-x4);
+}
+
+.cue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--seed-dimension-x1_5);
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t5);
+  font-weight: var(--seed-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.cueIcon {
+  width: var(--seed-dimension-x5);
+  height: var(--seed-dimension-x5);
+  color: var(--jcbs-sub);
+}
+
+.cue[data-kind='heat'] .cueIcon {
+  color: var(--jcbs-persimmon);
+}
+
+/* 이전은 좁게, 다음은 넓게 — 다음이 이 창의 주 행동이다 */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--seed-dimension-x2);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--seed-radius-r4);
+  background: var(--jcbs-tile);
+  object-fit: cover;
+}
+
+@keyframes jcbs-enter {
+  from {
+    opacity: 0;
+    translate: var(--jcbs-enter-x, 0) var(--jcbs-enter-y, 0);
+  }
+}
+
+/* 이 단계의 재료 — 목록의 작은 동그라미와 같은 그림을 이름과 함께 */
+.used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seed-dimension-x2);
+}
+
+.usedItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--seed-dimension-x1_5);
+  padding: var(--seed-dimension-x1) var(--seed-dimension-x3) var(--seed-dimension-x1) var(--seed-dimension-x1);
+  border: 1px solid var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-full);
+  background: var(--jcbs-card);
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+}
+
+.usedItem img {
+  width: var(--seed-dimension-x8);
+  height: var(--seed-dimension-x8);
+  object-fit: contain;
+}
+

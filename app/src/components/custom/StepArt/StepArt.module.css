@@ -1,0 +1,32 @@
+.tile {
+  display: grid;
+  place-items: center;
+  /* 72px — 그림 속 도구와 재료가 읽히는 크기 */
+  width: calc(var(--seed-dimension-x16) + var(--seed-dimension-x2));
+  height: calc(var(--seed-dimension-x16) + var(--seed-dimension-x2));
+  border-radius: var(--seed-radius-r3);
+  background: var(--jcbs-tile);
+}
+
+.art {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+}
+
+/* 크게 보기 — 창 폭을 다 쓰는 넓은 판 */
+.tile[data-size='large'] {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  border-radius: var(--seed-radius-r4);
+}
+
+.tile[data-size='large'] .art {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+}

@@ -1,0 +1,31 @@
+.frame {
+  max-width: 480px; /* token-exception: E1 SEED 브레이크포인트 sm(480) — 모바일 폭의 위 끝 */
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--jcbs-paper);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--seed-dimension-spacing-y-screen-bottom) + var(--seed-safe-area-bottom));
+  box-sizing: border-box;
+}
+
+.main[data-nav='forward'] {
+  --jcbs-enter-x: var(--seed-dimension-x4);
+  animation: jcbs-enter var(--seed-duration-d5) var(--seed-timing-function-enter) both;
+}
+
+.main[data-nav='back'] {
+  animation: jcbs-enter var(--seed-duration-d3) var(--seed-timing-function-enter) both;
+}
+
+/* 움직임 키프레임 — CSS 모듈은 애니메이션 이름을 파일 안에서만 찾으므로 쓰는 파일마다 둔다 (index.css 의 것과 같다) */
+@keyframes jcbs-enter {
+  from {
+    opacity: 0;
+    translate: var(--jcbs-enter-x, 0) var(--jcbs-enter-y, 0);
+  }
+}

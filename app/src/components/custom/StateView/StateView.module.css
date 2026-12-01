@@ -1,0 +1,45 @@
+.root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--seed-dimension-x12) var(--seed-dimension-x6);
+}
+
+.art {
+  width: var(--seed-dimension-x16);
+  height: var(--seed-dimension-x16);
+  margin-bottom: var(--seed-dimension-x5);
+}
+
+/* 상태 그림은 종이 톤 — 식재료 그림과 다투지 않게 */
+.plate {
+  fill: var(--jcbs-tile);
+}
+
+.shape {
+  fill: var(--jcbs-line);
+}
+
+.line {
+  fill: var(--jcbs-sub);
+}
+
+.mark {
+  fill: var(--jcbs-card);
+}
+
+.title {
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+}
+
+.body {
+  margin-top: var(--seed-dimension-x2);
+  color: var(--jcbs-sub);
+}
+
+.action {
+  margin-top: var(--seed-dimension-x6);
+}

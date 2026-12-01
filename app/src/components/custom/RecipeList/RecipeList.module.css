@@ -1,0 +1,7 @@
+/* 줄 카드가 종이 위에 띄엄띄엄 놓인다 — 부품 사이 x2 */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2);
+  padding: 0 var(--seed-dimension-spacing-x-global-gutter);
+}

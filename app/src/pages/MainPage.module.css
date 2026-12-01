@@ -1,0 +1,125 @@
+/* 맨 위 — 서비스 이름과 달 도장 */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--seed-dimension-x5) + var(--seed-safe-area-top)) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+
+.brand {
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t5);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+/* 도장 — 살짝 기울여 찍은 듯 (장식 · 달은 제목과 월 줄이 글로 말한다) */
+.stamp {
+  padding: var(--seed-dimension-x1) var(--seed-dimension-x2_5);
+  border: 1.5px solid var(--jcbs-persimmon); /* token-exception: E3 */
+  border-radius: var(--seed-radius-r1_5);
+  /* 카드색 바탕 — 종이 위 감색 글자의 대비를 4.5 : 1 위로 올린다 */
+  background: var(--jcbs-card);
+  color: var(--jcbs-persimmon);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+  rotate: -3deg;
+  /* 도장을 찍듯 — 크게 내려와 제자리에 (한 번) */
+  animation: jcbs-stamp var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) both;
+}
+
+/* 화면 제목 — 바탕체 두 줄, 개수에 쑥색 형광펜 */
+.title {
+  padding: var(--seed-dimension-x6) var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x3);
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t9);
+  line-height: var(--seed-line-height-t9);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+.title em {
+  color: var(--jcbs-moss);
+  font-style: normal;
+  background: linear-gradient(transparent 62%, var(--jcbs-moss-weak) 62%) no-repeat left / 100% 100%;
+  /* 형광펜을 긋듯 왼쪽에서 오른쪽으로 (한 번) */
+  animation: jcbs-sweep var(--seed-duration-d6) var(--seed-timing-function-easing) var(--seed-duration-d4) both;
+}
+
+.titleSkeleton {
+  display: inline-block;
+  width: var(--seed-dimension-x16);
+  height: var(--seed-line-height-t7);
+  vertical-align: middle;
+}
+
+/* 달이 바뀌면 목록이 바뀐 쪽에서 들어온다 — 투명도 + 변형만, 한 번 (M2) */
+.list {
+  padding-top: var(--seed-dimension-x5);
+  animation: jcbs-enter var(--seed-duration-d5) var(--seed-timing-function-enter) both;
+}
+
+.list[data-direction='next'] {
+  --jcbs-enter-x: var(--seed-dimension-x4);
+}
+
+.list[data-direction='prev'] {
+  --jcbs-enter-x: calc(var(--seed-dimension-x4) * -1);
+}
+
+/* 이달의 재료 — 큰 카드 한 장 */
+.lead {
+  padding: 0 var(--seed-dimension-spacing-x-global-gutter);
+}
+
+/* 표본 카드 2열 — 카드 안(x2) < 카드 사이(x3) < 블록 사이 (ref:ingredient-list-01) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--seed-dimension-x3);
+  padding: var(--seed-dimension-x3) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+
+.skeletonLead {
+  display: block;
+  width: auto;
+  height: calc(var(--seed-dimension-x16) * 6);
+  margin: 0 var(--seed-dimension-spacing-x-global-gutter);
+}
+
+.skeletonCard {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+/* 움직임 키프레임 — CSS 모듈은 애니메이션 이름을 파일 안에서만 찾으므로 쓰는 파일마다 둔다 */
+@keyframes jcbs-enter {
+  from {
+    opacity: 0;
+    translate: var(--jcbs-enter-x, 0) var(--jcbs-enter-y, 0);
+  }
+}
+
+@keyframes jcbs-stamp {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+@keyframes jcbs-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* 제목 아래 한 줄 — 누가 고른 목록인지 */
+.sourceNote {
+  padding: 0 var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x3);
+  color: var(--jcbs-sub);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+}

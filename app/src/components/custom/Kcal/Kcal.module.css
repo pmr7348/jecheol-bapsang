@@ -1,0 +1,38 @@
+.kcal {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 숫자는 바탕체로 굵게, 단위는 약하게 한 덩어리 */
+.value {
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t7);
+  line-height: var(--seed-line-height-t7);
+  font-weight: var(--seed-font-weight-bold);
+  color: var(--jcbs-ink);
+}
+
+.unit {
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-regular);
+  color: var(--jcbs-sub);
+}
+
+.kcal[data-size='large'] .value {
+  font-size: var(--seed-font-size-t8);
+  line-height: var(--seed-line-height-t8);
+}
+
+.kcal[data-size='large'] .unit {
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+}
+
+.none {
+  white-space: nowrap;
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-regular);
+  color: var(--jcbs-sub);
+}

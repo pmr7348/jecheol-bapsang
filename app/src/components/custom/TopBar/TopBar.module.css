@@ -1,0 +1,55 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--seed-dimension-x14) 1fr var(--seed-dimension-x14);
+  align-items: center;
+  height: var(--seed-dimension-x14);
+  padding-top: var(--seed-safe-area-top);
+  background: var(--jcbs-paper);
+  /* 내용이 밑으로 지나갈 때만 선 한 줄 — 맨 위에서는 경계가 없다 (D6) */
+  box-shadow: 0 1px 0 transparent; /* token-exception: E3 구분선 한 줄 */
+  transition: box-shadow var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+
+.bar[data-scrolled='true'] {
+  box-shadow: 0 1px 0 var(--jcbs-line); /* token-exception: E3 */
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: var(--seed-dimension-x14);
+  height: var(--seed-dimension-x14);
+  border-radius: var(--seed-radius-full);
+  color: var(--jcbs-ink);
+}
+
+/* 눌림 — 크기와 함께 원형 바탕 (움직임 줄이기에서도 반응이 남는다 · M1) */
+.back:active {
+  background: var(--jcbs-pressed);
+}
+
+.icon {
+  width: var(--seed-dimension-x6);
+  height: var(--seed-dimension-x6);
+}
+
+/* 가운데 제목 — 바탕체 */
+.title {
+  overflow: hidden;
+  color: var(--jcbs-ink);
+  font-family: var(--jcbs-font-title);
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t5);
+  font-weight: var(--seed-font-weight-bold);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+
+.title[data-visible='false'] {
+  opacity: 0;
+}

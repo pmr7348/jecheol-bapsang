@@ -1,0 +1,99 @@
+/* 목록을 내려도 월 줄은 남는다 (P4) */
+.root {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: var(--seed-safe-area-top);
+  background: var(--jcbs-paper);
+  /* 내용이 밑으로 지나갈 때만 선 한 줄 (D6) */
+  box-shadow: 0 1px 0 transparent; /* token-exception: E3 구분선 한 줄 */
+  transition: box-shadow var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+
+.root[data-scrolled='true'] {
+  box-shadow: 0 1px 0 var(--jcbs-line); /* token-exception: E3 */
+}
+
+/* 열두 달이 가로로 넘어간다 — 양 끝은 화면 여백에 맞춘다 */
+.list {
+  display: flex;
+  gap: var(--seed-dimension-x1_5);
+  padding: var(--seed-dimension-x2) var(--seed-dimension-spacing-x-global-gutter);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.list > li {
+  flex: none;
+}
+
+.chip {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--seed-dimension-x14);
+  height: var(--seed-dimension-x10);
+  padding: 0 var(--seed-dimension-x4);
+  border: 1px solid var(--jcbs-line); /* token-exception: E3 */
+  border-radius: var(--seed-radius-full);
+  background: var(--jcbs-card);
+  color: var(--jcbs-ink);
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  font-weight: var(--seed-font-weight-medium);
+  transition:
+    background-color var(--seed-duration-d4) var(--seed-timing-function-easing),
+    color var(--seed-duration-d4) var(--seed-timing-function-easing),
+    border-color var(--seed-duration-d4) var(--seed-timing-function-easing),
+    scale var(--seed-duration-d3) var(--seed-timing-function-pressed-scale);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 보이는 높이는 x10, 누름 영역은 위아래로 x0_5 씩 넓혀 44px (UX 가이드 8장) */
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--seed-dimension-x0_5) * -1) 0;
+}
+
+.chip:active {
+  background: var(--jcbs-tile);
+  scale: var(--seed-scale-s97);
+}
+
+/* 제철 재료가 없는 달 — 옅게. 막지는 않는다 */
+.chip[data-empty='true'] {
+  color: var(--jcbs-sub);
+  border-style: dashed;
+}
+
+/* 고른 달 — 채운 바탕 + 글자색 반전 + 굵기 (색만으로 구분하지 않는다) */
+.chip[data-selected='true'] {
+  border-color: var(--jcbs-ink);
+  background: var(--jcbs-ink);
+  color: var(--jcbs-paper);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+/* 이번 달 — 칩 아래 점 (고른 달과 다른 모양) */
+.dot {
+  position: absolute;
+  bottom: var(--seed-dimension-x1);
+  left: 50%;
+  translate: -50% 0;
+  width: var(--seed-dimension-x1);
+  height: var(--seed-dimension-x1);
+  border-radius: var(--seed-radius-full);
+  background: var(--jcbs-persimmon);
+}
+
+.chip[data-selected='true'] .dot {
+  background: var(--jcbs-mark);
+}
